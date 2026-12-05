@@ -17,7 +17,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - uses: android-actions/setup-android@v3
       - run: npm install
       - run: npm install --save-dev @capacitor/assets
       - name: Préparer le bundle www depuis la racine
