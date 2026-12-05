@@ -1,3 +1,4 @@
+(()=>{
 const DB=window.DB;const {PAGES,empty,plural,rootTree,findNode,flatten}=window.Modules;const {esc,uid,toast,hpBar,field,textarea,imageField,itemRows,modal,closeModal,addListButton}=window.UI;
 let state=structuredClone(empty),page='home',query='',filter='',modeIds=[],modeStory='',selectedCampaign='',currentStory='',modalKind='',saving=Promise.resolve();const $=s=>document.querySelector(s),app=$('#app');
 let lastAutoBackup=0;const save=()=>{state.updated=new Date().toISOString();saving=saving.then(()=>DB.put('state',state)).then(()=>{if(Date.now()-lastAutoBackup>30000){lastAutoBackup=Date.now();DB.saveBackup(state)}});render()};const title=()=>PAGES[page]?.name||'Le Grimoire';const routeTo=p=>{page=p;query='';history.pushState({page:p},'',`#${p}`);render()};
@@ -76,3 +77,4 @@ boot();
 app.addEventListener('dragstart',e=>{const n=e.target.closest('[data-drag]');if(n){e.dataTransfer.setData('text/plain',n.dataset.drag);e.dataTransfer.effectAllowed='move'}});
 app.addEventListener('dragover',e=>{if(e.target.closest('[data-drag]')){e.preventDefault();e.dataTransfer.dropEffect='move'}});
 app.addEventListener('drop',e=>{const target=e.target.closest('[data-drag]');if(!target)return;e.preventDefault();const id=e.dataTransfer.getData('text/plain'),to=target.dataset.drag;if(!id||id===to)return;const roots=rootTree(state,selectedCampaign),fromParent=findParent(roots,id),toParent=findParent(roots,to),from=fromParent?fromParent.children:roots,toList=toParent?toParent.children:roots;if(from===toList){const old=from.findIndex(n=>n.id===id),toIndex=toList.findIndex(n=>n.id===to);if(old>=0&&toIndex>=0){const [item]=from.splice(old,1);from.splice(toIndex,0,item)}}else{toast('Déplacement entre niveaux : utilisez les commandes du chapitre')}if(selectedCampaign)state.campaigns.find(c=>c.id===selectedCampaign).tree=roots;else state.storyRoots=roots;save()});
+})();
