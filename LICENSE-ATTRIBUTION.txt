@@ -1,0 +1,10 @@
+Contenu adapté de Dungeons & Dragons System Reference Document 5.1
+© Wizards of the Coast, disponible sous Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+https://dnd.wizards.com/resources/systems-reference-document
+
+Les enregistrements SRD 2014 proviennent de 5e-bits/5e-database, dépôt publié sous licence MIT:
+https://github.com/5e-bits/5e-database
+API source : https://www.dnd5eapi.co/
+Les textes descriptifs inclus ont été traduits automatiquement en français pour GRIMOIRE.
+Aucune illustration de créature n’est incluse dans la bibliothèque préchargée.

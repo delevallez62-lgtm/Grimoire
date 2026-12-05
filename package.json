@@ -1,0 +1,17 @@
+{
+  "name": "grimoire-jdr",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Application JDR locale et hors ligne, fran\u00e7ais",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "build": "echo \"Site statique \u00e0 la racine du dossier GRIMOIRE\""
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}
