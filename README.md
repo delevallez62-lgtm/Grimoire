@@ -30,6 +30,6 @@ Les icônes PWA et favicon sont dans `icons/`; la source carrée est `assets/ico
 
 ## Lancer en local
 
-La racine contient la version classique de l’application. Pour tester ses fonctions PWA, servez-la sur HTTP(S), par exemple `python3 -m http.server 8000`, puis ouvrez `http://localhost:8000`. Pour l’APK, le workflow utilise Capacitor et le bundle de production `www/`.
+La racine contient la version classique de l’application. Pour tester ses fonctions PWA, servez-la sur HTTP(S), par exemple `python3 -m http.server 8000`, puis ouvrez `http://localhost:8000`. Pour l’APK, le workflow utilise Capacitor et le dossier `www/`, généré automatiquement depuis la racine à chaque build (ne pas l'éditer).
 
 Données SRD : consulter `LICENSE-ATTRIBUTION.txt` pour les attributions et licences. Version du projet : voir `version.txt`.

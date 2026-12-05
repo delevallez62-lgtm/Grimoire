@@ -1,7 +1,7 @@
 {
   "appId": "fr.grimoire.jdr",
   "appName": "Grimoire",
-  "webDir": ".",
+  "webDir": "www",
   "bundledWebRuntime": false,
   "android": {
     "allowMixedContent": false

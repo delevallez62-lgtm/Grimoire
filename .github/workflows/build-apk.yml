@@ -13,7 +13,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -21,6 +20,10 @@ jobs:
       - uses: android-actions/setup-android@v3
       - run: npm install
       - run: npm install --save-dev @capacitor/assets
+      - name: Préparer le bundle www depuis la racine
+        run: |
+          rm -rf www && mkdir www
+          cp -r index.html manifest.json sw.js version.txt css js data icons www/
       - run: npx cap add android
       - run: npx capacitor-assets generate --android --assetPath assets
       - name: Versionner le cache PWA
