@@ -1,0 +1,45 @@
+name: Construire et publier l’APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - run: npm install
+      - run: npm install --save-dev @capacitor/assets
+      - run: npx cap add android
+      - run: npx capacitor-assets generate --android --assetPath assets
+      - name: Versionner le cache PWA
+        run: sed -i "s/__BUILD_ID__/${GITHUB_SHA}/g" www/sw.js
+      - run: npx cap sync android
+      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grimoire-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+      - uses: ncipollo/release-action@v1
+        with:
+          tag: derniere
+          name: Dernière version — APK debug
+          body: APK debug compilée automatiquement depuis la branche main. Elle est remplacée à chaque mise à jour.
+          commit: ${{ github.sha }}
+          artifacts: android/app/build/outputs/apk/debug/app-debug.apk
+          artifactContentType: application/vnd.android.package-archive
+          allowUpdates: true
+          replacesArtifacts: true
+          makeLatest: false
